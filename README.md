@@ -2,10 +2,28 @@
 
 Official installation files and release downloads for Inkwell.
 
-Releases use public Docker images and an Inkwell license key.
+## Install v1.9.4
 
-Use the instructions and exact image references included with a published release. Verify release signatures using the public-key fingerprint supplied to you for installation before running installation code. An unsigned build artifact is not an official release.
+For a fresh Linux x86-64 server with Docker Engine/Compose, Python 3,
+OpenSSL 3, curl, sha256sum and an existing Nginx Proxy Manager network:
 
-The application is structured for self-hosted deployment. The installation kit supports Docker Compose behind an existing Nginx Proxy Manager deployment. Keep your database, documents, configuration, and secrets backed up; use the release upgrade instructions for existing installations.
+```sh
+sh -c 's=$(curl -fsSLm120 --proto-redir =https https://github.com/marcokoste/inkwell-releases/releases/download/v1.9.4/install.sh) && test -n "$s" && sh -c "$s" -- "$@"' --
+```
 
-This repository contains distribution materials only. Application license terms, included source, third-party notices, and build instructions accompany each official release. No release is available until it appears in this repository's Releases page.
+Setup prompts for the terms, your license key, HTTPS address and NPM network,
+then asks before starting the self-contained Compose stack. No GitHub account
+or registry token is required. The default `~/inkwell` directory must not exist.
+Follow the printed NPM instructions and finish administrator setup in your browser.
+
+[Full installation and verification instructions](https://github.com/marcokoste/inkwell-releases/releases/tag/v1.9.4)
+include prerequisites, an explicit-checksum alternative and existing-deployment
+guidance. The short command trusts GitHub HTTPS for its initial shell script;
+that script checks the Python installer, which authenticates the signed kit.
+
+For an existing installation, follow the release upgrade instructions instead
+of running fresh setup. Back up the database, documents, configuration and secrets.
+
+This repository contains distribution materials only. Application license terms,
+readable source, third-party notices and build instructions accompany each official
+release. Installation files and images use fixed release identities.
